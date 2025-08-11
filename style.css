@@ -1,0 +1,207 @@
+/* ---------- ajustes visuales para botones de imprimir ---------- */
+.btn-imprimir {
+    background-color: var(--azul);
+    color: white;
+    font-size: 1rem;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: background 0.3s ease;
+    margin: 8px;
+}
+
+.btn-imprimir:hover {
+    background-color: var(--verde);
+}
+
+/* --------------------------------------------------------------- */
+/* Mantengo tu CSS original (con leves ajustes para impresión)     */
+/* --------------------------------------------------------------- */
+
+:root {
+    --azul: #023D54;
+    --verde: #9A6735;
+    --verdeClaro: #94DEA5;
+    --amarillo: #ffff66;
+    --fondo: linear-gradient(135deg, var(--azul), var(--verdeClaro));
+    --texto: var(--azul);
+    --card-bg: #ffffff;
+    --muted: #555;
+}
+
+/* Modo oscuro */
+body.dark {
+    --azul: #cfe8ff;
+    --verde: #b7d9c6;
+    --verdeClaro: #2b4b57;
+    --amarillo: #f6d76a;
+    --fondo: linear-gradient(135deg, #091423, #16323b);
+    --texto:white;
+    --card-bg: #0f1b22;
+    --muted: #bfc8cf;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+/* Header */
+header {
+    background-color: var(--amarillo);
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+/* Portada */
+.portada {
+    max-width: 909px;
+    margin: 1rem auto;
+    padding: 0 1rem;
+}
+
+#imagen-portada {
+    width: 100%;
+    border-radius: 10px;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    border: 6px solid rgba(255,255,255,0.6);
+}
+
+/* Contenedor principal */
+.contenedor {
+    display: flex;
+    max-width: 1100px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1rem;
+    gap: 1rem;
+}
+
+/* Aside (lista de capítulos) */
+aside {
+    flex: 1;
+    background-color: var(--verdeClaro);
+    padding: 1rem;
+    border-radius: 8px;
+    color: var(--texto);
+}
+
+aside h2 {
+    margin-top: 0;
+}
+
+aside .nav-aside {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    margin: 0.25rem 0;
+    background-color: var(--amarillo);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--azul);
+    font-weight: bold;
+    text-align: left;
+}
+
+aside .nav-aside.activo {
+    background-color: var(--azul);
+    color: white;
+}
+
+/* Main (contenido del capítulo) */
+main {
+    flex: 3;
+    background-color: var(--card-bg);
+    padding: 1.25rem;
+    border-radius: 8px;
+    color: var(--texto);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+main h2 {
+    margin-top: 0;
+}
+
+/* Imágenes de capítulo */
+.capitulo-imagen {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.capitulo-imagen img {
+    max-width: 90%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Footer */
+footer {
+    background-color: var(--amarillo);
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+    .contenedor {
+        flex-direction: column;
+    }
+    aside {
+        order: 2;
+    }
+    main {
+        order: 1;
+    }
+    #imagen-portada {
+        max-height: 220px;
+    }
+}
+
+/* Ajustes para impresión */
+@media print {
+    .capitulo-imagen img {
+        max-width: 25% !important; /* más pequeña */
+        height: auto !important;
+    }
+    /* ocultar aside/portada/footer en impresión del capítulo */
+    aside, .portada, footer, .theme-toggle {
+        display: none !important;
+    }
+    body {
+        background: white !important;
+        color: black !important;
+    }
+}
